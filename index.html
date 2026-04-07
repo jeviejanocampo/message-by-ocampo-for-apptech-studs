@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Congratulations — Technology in Hospitality</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #f472b6;
+    --pink-light: #fce7f3;
+    --purple: #a78bfa;
+    --purple-dark: #4c1d95;
+    --rose: #db2777;
+    --yellow: #fde047;
+    --green: #4ade80;
+    --bg: #fdf4ff;
+  }
+
+  html, body { width: 100%; height: 100%; overflow-x: hidden; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  .bg-layer {
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, #fce7f3 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 80%, #ede9fe 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, #fdf4ff 0%, #fbeffb 100%);
+    z-index: 0;
+  }
+
+  #fw {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 1;
+  }
+
+  #confetti {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 2; overflow: hidden;
+  }
+
+  @keyframes confetti-fall {
+    0%   { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+  .cpiece {
+    position: absolute;
+    animation: confetti-fall linear infinite;
+    top: -20px;
+  }
+
+  .page {
+    position: relative; z-index: 10;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 3rem 2rem 8rem;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(244,114,182,0.25);
+    border-radius: 32px;
+    padding: 3.5rem 3rem 3rem;
+    max-width: 960px; width: 100%;
+    display: flex; align-items: center; gap: 3rem;
+    box-shadow: 0 8px 48px rgba(167,139,250,0.12), 0 2px 8px rgba(244,114,182,0.08);
+    animation: card-enter 0.9s cubic-bezier(.22,.8,.36,1) both;
+  }
+
+  @keyframes card-enter {
+    from { transform: translateY(40px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .text-side { flex: 1; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #f9a8d4, #c4b5fd);
+    color: #4c1d95;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 100px;
+    margin-bottom: 1.6rem;
+    animation: shimmer-badge 2.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer-badge {
+    0%,100% { box-shadow: 0 0 0 0 transparent; }
+    50%      { box-shadow: 0 0 18px 2px rgba(196,181,253,0.5); }
+  }
+
+  @keyframes fade-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .congrats-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--rose);
+    margin-bottom: 0.5rem;
+    animation: fade-up 0.9s 0.2s both;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--purple-dark);
+    margin-bottom: 1.6rem;
+    animation: fade-up 0.9s 0.35s both;
+  }
+  .main-title .pink { color: var(--rose); }
+
+  .divider {
+    width: 60px; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    margin-bottom: 1.4rem;
+    animation: fade-up 0.9s 0.5s both;
+  }
+
+  .body-text {
+    font-size: 1rem; line-height: 1.75; color: #6b21a8;
+    margin-bottom: 1.8rem; max-width: 420px;
+    animation: fade-up 0.9s 0.6s both;
+  }
+  .body-text strong { color: var(--rose); font-weight: 500; }
+
+  .motto-block {
+    border-left: 3px solid var(--pink);
+    padding-left: 1.1rem;
+    animation: fade-up 0.9s 0.75s both;
+  }
+  .motto-line {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.1rem;
+    color: var(--purple-dark); line-height: 1.6;
+  }
+  .motto-line span { color: var(--rose); font-style: normal; font-weight: 700; }
+
+  .stars {
+    display: flex; gap: 5px;
+    margin-top: 1.4rem;
+    animation: fade-up 0.9s 0.9s both;
+  }
+  .star-svg { width: 20px; height: 20px; animation: star-pulse 1.8s ease-in-out infinite; }
+  .star-svg:nth-child(2) { animation-delay: .2s; }
+  .star-svg:nth-child(3) { animation-delay: .4s; }
+  .star-svg:nth-child(4) { animation-delay: .6s; }
+  .star-svg:nth-child(5) { animation-delay: .8s; }
+
+  @keyframes star-pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.25); }
+  }
+
+  /* flowers */
+  .flowers-side {
+    flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+    animation: fade-up 0.9s 0.4s both;
+  }
+
+  @keyframes float-a {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-14px) rotate(6deg); }
+  }
+  @keyframes float-b {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-10px) rotate(-6deg); }
+  }
+  @keyframes float-c {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-16px) rotate(4deg); }
+  }
+  @keyframes spin-cw  { to { transform: rotate(360deg); } }
+  @keyframes spin-ccw { to { transform: rotate(-360deg); } }
+  @keyframes bloom-pulse {
+    0%,100% { transform: scale(0.92); }
+    50%      { transform: scale(1.05); }
+  }
+
+  .fw1 { animation: float-a 4s ease-in-out infinite; }
+  .fw2 { animation: float-b 5.5s ease-in-out infinite; }
+  .fw3 { animation: float-c 3.8s ease-in-out infinite; }
+
+  .spin-cw   { animation: spin-cw  9s linear infinite; transform-origin: center; }
+  .spin-ccw  { animation: spin-ccw 7s linear infinite; transform-origin: center; }
+  .spin-slow { animation: spin-cw 12s linear infinite; transform-origin: center; }
+  .bloom     { animation: bloom-pulse 3s ease-in-out infinite; transform-origin: center; }
+  .bloom2    { animation: bloom-pulse 4s ease-in-out infinite; transform-origin: center; }
+
+  /* Mr Ocampo card */
+  .ocampo-card {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 50;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(244,114,182,0.3);
+    border-radius: 20px;
+    padding: 1.4rem 1.6rem;
+    max-width: 320px;
+    box-shadow: 0 8px 32px rgba(167,139,250,0.18), 0 2px 8px rgba(244,114,182,0.1);
+    animation: card-enter 1.2s 1s both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .ocampo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(167,139,250,0.25);
+  }
+
+  .ocampo-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 0.9rem;
+  }
+  .ocampo-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, #f472b6, #a78bfa);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 700; color: white; flex-shrink: 0;
+  }
+  .ocampo-name  { font-size: 13px; font-weight: 500; color: var(--purple-dark); }
+  .ocampo-role  { font-size: 11px; color: #9333ea; letter-spacing: 0.03em; }
+
+  .ocampo-quote {
+    font-size: 3rem; line-height: 0.5;
+    color: #f9a8d4;
+    font-family: 'Playfair Display', serif;
+    float: left; margin-right: 6px; margin-top: 10px;
+  }
+  .ocampo-message {
+    font-size: 0.875rem; line-height: 1.65; color: #6b21a8;
+    font-style: italic; font-family: 'Playfair Display', serif;
+    clear: both;
+  }
+  .ocampo-sig {
+    margin-top: 0.8rem; text-align: right;
+    font-size: 12px; font-weight: 500; color: var(--rose);
+    font-family: 'Playfair Display', serif; font-style: italic;
+  }
+
+  @media (max-width: 680px) {
+    .hero-card { flex-direction: column; padding: 2.5rem 1.5rem; gap: 2rem; }
+    .flowers-side { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .ocampo-card { max-width: calc(100vw - 2rem); bottom: 1rem; right: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<canvas id="fw"></canvas>
+<div id="confetti"></div>
+
+<div class="page">
+  <div class="hero-card">
+
+    <div class="text-side">
+      <div class="badge">🎓 Course Achievement Unlocked</div>
+      <p class="congrats-label">Well done po!!</p>
+      <h1 class="main-title">
+        <span class="pink">Congratulations</span><br>to this Course APPTECH!
+      </h1>
+      <div class="divider"></div>
+      <p class="body-text">
+        You've achieved at least <strong>60%</strong> of how the real world works
+        in <strong>applying technology in hospitality</strong> — a foundation worth
+        being proud of!
+      </p>
+      <div class="motto-block">
+        <p class="motto-line">Go strive and <span>beyond!!.</span></p>
+        <p class="motto-line">Don't <span>settle</span> for less po ✨</p>
+      </div>
+      <div class="stars">
+        <svg class="star-svg" viewBox="0 0 24 24"><polygon points="12,2 15.1,8.4 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.4" fill="#f472b6"/></svg>
+        <svg class="star-svg" viewBox="0 0 24 24"><polygon points="12,2 15.1,8.4 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.4" fill="#a78bfa"/></svg>
+        <svg class="star-svg" viewBox="0 0 24 24"><polygon points="12,2 15.1,8.4 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.4" fill="#f472b6"/></svg>
+        <svg class="star-svg" viewBox="0 0 24 24"><polygon points="12,2 15.1,8.4 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.4" fill="#a78bfa"/></svg>
+        <svg class="star-svg" viewBox="0 0 24 24"><polygon points="12,2 15.1,8.4 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.4" fill="#f472b6"/></svg>
+      </div>
+    </div>
+
+    <div class="flowers-side">
+
+      <!-- Big pink flower -->
+      <div class="fw1">
+        <svg width="155" height="165" viewBox="0 0 155 165">
+          <g transform="translate(75,75)">
+            <g class="spin-cw">
+              <ellipse cx="0" cy="-36" rx="12" ry="22" fill="#f9a8d4" opacity="0.88"/>
+              <ellipse cx="0" cy="-36" rx="12" ry="22" fill="#f9a8d4" opacity="0.88" transform="rotate(45)"/>
+              <ellipse cx="0" cy="-36" rx="12" ry="22" fill="#f9a8d4" opacity="0.88" transform="rotate(90)"/>
+              <ellipse cx="0" cy="-36" rx="12" ry="22" fill="#f9a8d4" opacity="0.88" transform="rotate(135)"/>
+              <ellipse cx="0" cy="-36" rx="12" ry="22" fill="#f9a8d4" opacity="0.88" transform="rotate(180)"/>
+              <ellipse cx="0" cy="-36" rx="12" ry="22" fill="#f9a8d4" opacity="0.88" transform="rotate(225)"/>
+              <ellipse cx="0" cy="-36" rx="12" ry="22" fill="#f9a8d4" opacity="0.88" transform="rotate(270)"/>
+              <ellipse cx="0" cy="-36" rx="12" ry="22" fill="#f9a8d4" opacity="0.88" transform="rotate(315)"/>
+            </g>
+            <g class="bloom">
+              <circle cx="0" cy="0" r="19" fill="#fde047"/>
+              <circle cx="0" cy="0" r="11" fill="#f59e0b"/>
+              <circle cx="-3" cy="-3" r="4" fill="#fbbf24" opacity="0.6"/>
+            </g>
+          </g>
+          <line x1="75" y1="94" x2="75" y2="158" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="60" cy="128" rx="13" ry="19" fill="#86efac" transform="rotate(-30,60,128)"/>
+          <ellipse cx="90" cy="138" rx="11" ry="16" fill="#4ade80" transform="rotate(25,90,138)"/>
+        </svg>
+      </div>
+
+      <!-- Medium purple flower -->
+      <div class="fw2">
+        <svg width="120" height="130" viewBox="0 0 120 130">
+          <g transform="translate(58,58)">
+            <g class="spin-ccw">
+              <ellipse cx="0" cy="-28" rx="10" ry="18" fill="#c4b5fd" opacity="0.9"/>
+              <ellipse cx="0" cy="-28" rx="10" ry="18" fill="#c4b5fd" opacity="0.9" transform="rotate(60)"/>
+              <ellipse cx="0" cy="-28" rx="10" ry="18" fill="#c4b5fd" opacity="0.9" transform="rotate(120)"/>
+              <ellipse cx="0" cy="-28" rx="10" ry="18" fill="#c4b5fd" opacity="0.9" transform="rotate(180)"/>
+              <ellipse cx="0" cy="-28" rx="10" ry="18" fill="#c4b5fd" opacity="0.9" transform="rotate(240)"/>
+              <ellipse cx="0" cy="-28" rx="10" ry="18" fill="#c4b5fd" opacity="0.9" transform="rotate(300)"/>
+            </g>
+            <g class="bloom2">
+              <circle cx="0" cy="0" r="16" fill="#fde68a"/>
+              <circle cx="0" cy="0" r="9"  fill="#f59e0b"/>
+            </g>
+          </g>
+          <line x1="58" y1="76" x2="58" y2="124" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="44" cy="104" rx="11" ry="16" fill="#86efac" transform="rotate(-28,44,104)"/>
+        </svg>
+      </div>
+
+      <!-- Small coral flower -->
+      <div class="fw3">
+        <svg width="95" height="105" viewBox="0 0 95 105">
+          <g transform="translate(46,46)">
+            <g class="spin-slow">
+              <ellipse cx="0" cy="-23" rx="8" ry="15" fill="#fca5a5" opacity="0.9"/>
+              <ellipse cx="0" cy="-23" rx="8" ry="15" fill="#fca5a5" opacity="0.9" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-23" rx="8" ry="15" fill="#fca5a5" opacity="0.9" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-23" rx="8" ry="15" fill="#fca5a5" opacity="0.9" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-23" rx="8" ry="15" fill="#fca5a5" opacity="0.9" transform="rotate(288)"/>
+            </g>
+            <g class="bloom">
+              <circle cx="0" cy="0" r="13" fill="#fde047"/>
+              <circle cx="0" cy="0" r="7"  fill="#f59e0b"/>
+            </g>
+          </g>
+          <line x1="46" y1="59" x2="46" y2="100" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="35" cy="85" rx="9" ry="13" fill="#86efac" transform="rotate(-25,35,85)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MR. OCAMPO MESSAGE -->
+<div class="ocampo-card">
+  <div class="ocampo-header">
+    <div class="ocampo-avatar">O</div>
+    <div>
+      <div class="ocampo-name">Mr. Ocampo</div>
+      <div class="ocampo-role">Course Instructor</div>
+    </div>
+  </div>
+  <span class="ocampo-quote">"</span>
+  <p class="ocampo-message">
+    So mao rato sya, hopefully you will use this skills soon and be confident, don't doubt yourself po
+    I'll see you around. Ocampo out!
+  </p>
+  <p class="ocampo-sig">— Mr. Ocampo</p>
+</div>
+
+<script>
+/* FIREWORKS */
+const canvas = document.getElementById('fw');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+const COLORS = ['#f472b6','#a78bfa','#fde047','#34d399','#60a5fa','#fb923c','#f9a8d4','#c4b5fd','#fca5a5'];
+
+class Spark {
+  constructor(x,y,col) {
+    this.x=x; this.y=y; this.col=col;
+    const a=Math.random()*Math.PI*2, s=1.5+Math.random()*4;
+    this.vx=Math.cos(a)*s; this.vy=Math.sin(a)*s;
+    this.life=1; this.decay=0.013+Math.random()*0.018;
+    this.r=1.5+Math.random()*3;
+  }
+  step() { this.x+=this.vx; this.y+=this.vy; this.vy+=0.07; this.vx*=0.99; this.life-=this.decay; }
+  draw() { ctx.globalAlpha=Math.max(0,this.life); ctx.fillStyle=this.col; ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fill(); }
+}
+
+let sparks=[];
+function burst() {
+  const x=80+Math.random()*(canvas.width-160);
+  const y=50+Math.random()*(canvas.height*0.55);
+  const col=COLORS[Math.floor(Math.random()*COLORS.length)];
+  for(let i=0;i<60+Math.floor(Math.random()*40);i++) sparks.push(new Spark(x,y,col));
+}
+function loop() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  sparks=sparks.filter(s=>s.life>0);
+  sparks.forEach(s=>{s.step();s.draw();}); ctx.globalAlpha=1;
+  requestAnimationFrame(loop);
+}
+loop();
+function go() { burst(); setTimeout(go, 600+Math.random()*1200); }
+go(); setTimeout(burst,200); setTimeout(burst,500);
+
+/* CONFETTI */
+const cc=document.getElementById('confetti');
+const ccColors=['#f472b6','#a78bfa','#fde047','#34d399','#60a5fa','#fb923c'];
+for(let i=0;i<40;i++){
+  const el=document.createElement('div'); el.className='cpiece';
+  el.style.left=(Math.random()*100)+'%';
+  el.style.width=(6+Math.random()*8)+'px'; el.style.height=(6+Math.random()*8)+'px';
+  el.style.background=ccColors[Math.floor(Math.random()*ccColors.length)];
+  el.style.borderRadius=Math.random()>.5?'50%':'2px';
+  el.style.animationDelay=(Math.random()*7)+'s';
+  el.style.animationDuration=(3+Math.random()*5)+'s';
+  cc.appendChild(el);
+}
+</script>
+</body>
+</html>
